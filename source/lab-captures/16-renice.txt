@@ -1,0 +1,9 @@
+$ nice -n 5 sleep 60 &
+$ ps -o pid,ni,cmd -p <PID>
+    PID  NI CMD
+   6549   5 sleep 60
+$ renice 15 -p <PID>
+6549 (process ID) old priority 5, new priority 15
+$ ps -o pid,ni,cmd -p <PID>
+    PID  NI CMD
+   6549  15 sleep 60

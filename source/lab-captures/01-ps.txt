@@ -1,0 +1,4 @@
+$ ps
+    PID TTY          TIME CMD
+   3941 ?        00:00:00 bash
+   3958 ?        00:00:00 ps

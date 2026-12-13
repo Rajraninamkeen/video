@@ -1,0 +1,4 @@
+$ ps aux | grep python
+root         460  0.4  3.9 256336 80600 ?        Ssl  06:14   0:02 /usr/local/bin/python3.13 /usr/local/bin/ju
+root         495  0.2  2.3 171576 48292 ?        Ssl  06:14   0:01 /root/.server/.venv/bin/python /root/.serve
+root         496  0.1  2.6 772712 54616 ?        Ssl  06:14   0:00 /usr/local/bin/python3.13 -Xfrozen_modules=

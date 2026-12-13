@@ -1,0 +1,3 @@
+$ pgrep -a sleep
+$ pidof python3
+(koi nahi)

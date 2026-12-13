@@ -1,0 +1,9 @@
+$ cat /proc/self/status | head -n 8
+Name:	cat
+Umask:	0022
+State:	R (running)
+Tgid:	6535
+Ngid:	0
+Pid:	6535
+PPid:	6502
+TracerPid:	0

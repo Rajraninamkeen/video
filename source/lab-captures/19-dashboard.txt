@@ -1,0 +1,13 @@
+$ uptime
+ 06:29:27 up 11 min,  0 users,  load average: 0.06, 0.30, 0.21
+
+$ free -h
+               total        used        free      shared  buff/cache   available
+Mem:           1.9Gi       580Mi       194Mi        14Mi       1.4Gi       1.4Gi
+Swap:             0B          0B          0B
+
+$ df -h / | tail -n 1
+/dev/root        28G  8.7G   19G  33% /
+
+$ nproc
+2

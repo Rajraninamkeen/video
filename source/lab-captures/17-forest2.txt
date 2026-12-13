@@ -1,0 +1,17 @@
+$ ps -eo pid,ppid,stat,cmd --forest | head -n 16
+    PID    PPID STAT CMD
+      2       0 S    [kthreadd]
+      3       2 I<    \_ [rcu_gp]
+      4       2 I<    \_ [rcu_par_gp]
+      5       2 I<    \_ [slub_flushwq]
+      6       2 I<    \_ [netns]
+      8       2 I<    \_ [kworker/0:0H-kblockd]
+      9       2 I     \_ [kworker/u4:0-ext4-rsv-conversion]
+     10       2 I<    \_ [mm_percpu_wq]
+     11       2 I     \_ [rcu_tasks_kthread]
+     12       2 I     \_ [rcu_tasks_rude_kthread]
+     13       2 I     \_ [rcu_tasks_trace_kthread]
+     14       2 S     \_ [ksoftirqd/0]
+     15       2 I     \_ [rcu_preempt]
+     16       2 S     \_ [migration/0]
+     18       2 S     \_ [cpuhp/0]

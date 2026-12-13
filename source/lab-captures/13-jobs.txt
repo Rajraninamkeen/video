@@ -1,0 +1,13 @@
+$ sleep 120 &
+[1] 6500
+$ sleep 121 &
+[2] 6501
+$ jobs
+[1]-  Running                 sleep 120 &
+[2]+  Running                 sleep 121 &
+$ fg %1
+sleep 120
+^C
+$ kill %2
+$ jobs
+[2]+  Terminated              sleep 121

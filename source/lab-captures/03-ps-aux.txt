@@ -1,0 +1,11 @@
+$ ps aux
+USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+root           1  0.0  0.2  23672  4828 ?        Ss   06:14   0:00 /sbin/init
+root           2  0.0  0.0      0     0 ?        S    06:14   0:00 [kthreadd]
+root           3  0.0  0.0      0     0 ?        I<   06:14   0:00 [rcu_gp]
+root           4  0.0  0.0      0     0 ?        I<   06:14   0:00 [rcu_par_gp]
+root           5  0.0  0.0      0     0 ?        I<   06:14   0:00 [slub_flushwq]
+root           6  0.0  0.0      0     0 ?        I<   06:14   0:00 [netns]
+root           8  0.0  0.0      0     0 ?        I<   06:14   0:00 [kworker/0:0H-kblockd]
+root           9  0.1  0.0      0     0 ?        I    06:14   0:00 [kworker/u4:0-ext4-rsv-conversion]
+root          10  0.0  0.0      0     0 ?        I<   06:14   0:00 [mm_percpu_wq]

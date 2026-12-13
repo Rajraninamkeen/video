@@ -1,0 +1,17 @@
+$ ls /proc | head -n 8
+1
+10
+11
+12
+123
+13
+14
+147
+
+$ cat /proc/self/status | head -n 6
+Name:	cat
+Umask:	0022
+State:	R (running)
+Tgid:	3976
+Ngid:	0
+Pid:	3976

@@ -1,0 +1,13 @@
+$ busybox pstree -p | head -n 12
+systemd(1)-+-agetty(420)
+           |-arena-runner(1953)-+-juicefs(1980)-+-juicefs(1988)-+-{juicefs}(199+
+           |                    |               |               |-{juicefs}(199+
+           |                    |               |               |-{juicefs}(199+
+           |                    |               |               |-{juicefs}(199+
+           |                    |               |               |-{juicefs}(199+
+           |                    |               |               |-{juicefs}(200+
+           |                    |               |               |-{juicefs}(200+
+           |                    |               |               |-{juicefs}(200+
+           |                    |               |               |-{juicefs}(204+
+           |                    |               |               |-{juicefs}(209+
+           |                    |               |               |-{juicefs}(221+

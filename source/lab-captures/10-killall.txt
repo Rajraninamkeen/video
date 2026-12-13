@@ -1,0 +1,8 @@
+$ pgrep -a sleep
+4006 sleep 300
+4007 sleep 301
+4008 sleep 302
+$ killall sleep
+(exit: 0)
+$ pgrep -a sleep
+(koi sleep process nahi bacha)

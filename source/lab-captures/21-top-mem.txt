@@ -1,0 +1,13 @@
+$ top -b -n 1 -o %MEM | head -n 12
+top - 06:29:28 up 11 min,  0 users,  load average: 0.06, 0.30, 0.21
+Tasks:  98 total,   1 running,  97 sleeping,   0 stopped,   0 zombie
+%Cpu(s):  0.0 us,  4.8 sy,  0.0 ni, 95.2 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st 
+MiB Mem :   1982.8 total,    192.2 free,    583.2 used,   1383.3 buff/cache     
+MiB Swap:      0.0 total,      0.0 free,      0.0 used.   1399.6 avail Mem 
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+   1988 root       1 -19 1554824 100208  33136 S   0.0   4.9   0:30.82 juicefs
+    460 root      20   0  256336  80600   2972 S   0.0   4.0   0:02.13 jupyter-server
+    496 root      20   0  772712  54616      0 S   0.0   2.7   0:00.59 python3.13
+    495 root      20   0  171576  48292   2816 S   0.0   2.4   0:01.45 uvicorn
+   1980 root      20   0 1352096  31056  17392 S   0.0   1.5   0:00.21 juicefs

@@ -1,0 +1,6 @@
+$ ./trap_demo.sh &   # PID diya
+$ kill -TERM <script-PID>
+$ cat trap2.out
+process ready, PID=6543
+SIGTERM mila! cleanup ho raha hai... exit 0
+(script ne signal handle kiya aur exit ho gaya)
