@@ -9,6 +9,9 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
+FLAGS = {"term": False, "notes": False, "title": False}
+REG = {"term": [], "notes": [], "title": None}
+
 W, H = 1280, 720
 TOP = (18, 12, 56)        # starfield top
 BOT = (40, 16, 66)        # starfield bottom
@@ -180,8 +183,11 @@ def base(idx, kicker=None, kicker_col=VIOLET, title=None, title_size=44, total=2
         w = pill(d, 60, y, kicker, (124, 58, 237, 255), WHITE, fnt=hb(17), pad=13, h=30)
     if title:
         ty = y + (46 if kicker else 0)
-        d.text((60, ty), title, font=hb(title_size), fill=TEXT)
-        d.line([60, ty + title_size + 22, 60 + 200, ty + title_size + 22], fill=VIOLET, width=4)
+        if FLAGS["title"]:
+            REG["title"] = {"x": 60, "y": ty, "size": title_size, "text": title}
+        else:
+            d.text((60, ty), title, font=hb(title_size), fill=TEXT)
+            d.line([60, ty + title_size + 22, 60 + 200, ty + title_size + 22], fill=VIOLET, width=4)
     # footer
     d.rounded_rectangle([60, H - 52, 346, H - 18], 8, fill=PANEL2)
     d.text((76, H - 47), "LINUX FOR HACKERS", font=bd(16), fill=GREEN)
@@ -208,6 +214,11 @@ def terminal(d, lines, x=60, y=150, w=760, title="$ bash — process lab",
     h = 54 + lh * len(lines) + 18
     if min_h:
         h = max(h, min_h)
+    if FLAGS["term"]:
+        REG["term"].append({"x": x, "y": y, "w": w, "h": h, "fs": fs,
+                            "lines": lines, "title": title,
+                            "hl": [list(hh) for hh in hl]})
+        return y + h
     d.rounded_rectangle([x, y, x + w, y + h], 12, fill=TERM_BG, outline=(60, 54, 100), width=1)
     d.rounded_rectangle([x, y, x + w, y + 40], 12, fill=TERM_BAR)
     d.rectangle([x, y + 26, x + w, y + 40], fill=TERM_BAR)
@@ -264,6 +275,9 @@ def note_card(d, x, y, w, lines, color=VIOLET, title=None, h=None):
         for txt, fnt, col in lines:
             hh += int(fnt.size * 1.6)
         h = hh
+    if FLAGS["notes"]:
+        REG["notes"].append({"x": x, "y": y, "w": w, "h": h})
+        return y + h
     d.rounded_rectangle([x, y, x + w, y + h], 12, fill=PANEL, outline=(70, 60, 120), width=1)
     d.rectangle([x, y, x + 6, y + h], fill=color)
     yy = y + pad
@@ -892,6 +906,26 @@ SCENES = [(1, s01_intro), (2, s02), (3, s03), (4, s04), (5, s05), (6, s06), (7, 
 
 if __name__ == "__main__":
     import sys
+    import json
+    from pathlib import Path as _P
+    if FLAGS is not None and "--layers" in sys.argv:
+        base_dir = _P("/home/user/linux-video/slides_base")
+        base_dir.mkdir(exist_ok=True)
+        for idx, fn in SCENES:
+            # full pass
+            FLAGS.update(term=False, notes=False, title=False)
+            REG.update(term=[], notes=[], title=None)
+            img = fn(idx)
+            img.save(OUT / f"scene{idx:02d}.png", "PNG")
+            # base pass (suppress animated elements)
+            FLAGS.update(term=True, notes=True, title=True)
+            REG.update(term=[], notes=[], title=None)
+            img2 = fn(idx)
+            img2.save(base_dir / f"scene{idx:02d}_base.png", "PNG")
+            (base_dir / f"scene{idx:02d}.json").write_text(json.dumps({
+                "title": REG["title"], "terms": REG["term"], "notes": REG["notes"]}))
+            print(f"layers done {idx:02d}: {len(REG['term'])} terms, {len(REG['notes'])} notes")
+        sys.exit(0)
     only = [int(a) for a in sys.argv[1:]] if len(sys.argv) > 1 else None
     for idx, fn in SCENES:
         if only and idx not in only:

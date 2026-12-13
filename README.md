@@ -11,9 +11,23 @@ Full 21:29 min Hindi episode — Linux Process Management, reference video style
 | `subtitles/` | `ep04-process-management.srt` | Hindi subtitles, 294 cues (upload to YouTube) |
 | `thumbnail/` | `thumbnail.jpg` | 1280×720 YouTube thumbnail |
 | `upload-kit/` | `YOUTUBE-UPLOAD-EP04.md` | Titles, description, 27 chapters, tags, pinned comment |
-| `source/` | `build_slides.py`, `fast_assemble.py`, `spec_final.txt` | Slide builder + frame-accurate assembler + scene spec |
+| `source/` | `build_slides.py`, `anim_assemble.py`, `fast_assemble.py`, `spec_final.txt` | Slide builder (**2-layer: base + animated components**) + animated assembler (typing terminals, staggered notes) + scene spec |
 | `source/narration/` | `scene01..27.txt` | Full narration script (27 scenes) |
 | `source/lab-captures/` | `*.txt` | Real terminal captures used in the video (ps, top, htop, zombie, trap, jobs, killall, renice…) |
+
+## 🎞️ Content Animation (v2)
+
+The episode is not just zoom/pan — the slides themselves animate:
+
+| Element | Animation |
+|---|---|
+| **Terminal blocks** | Commands **type character-by-character** with blinking green cursor; outputs appear progressively after each command |
+| **Note cards** | Staggered fade + rise (0.4s apart) |
+| **Titles** | Rise + fade in with growing accent underline |
+| **Concept slides** | Ken-Burns zoom / pan (2–6% eased) |
+| **Progress bar** | Continuous bottom bar for the full episode |
+
+Animation timeline is deterministic (typing speed auto-fits each scene's audio length so text finishes before narration moves on). Terminal typing respects every real capture line-by-line.
 
 ## ✅ Quality
 
